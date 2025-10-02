@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Booking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>🌍 Travel Booking Portal</h1>
+    <p>Select your destination and travel details</p>
+  </header>
+
+  <main>
+    <form id="search-form" class="form-tile">
+      <label for="place-select">Choose Place:</label>
+      <select id="place-select" required>
+        <option value="">--Select--</option>
+      </select>
+
+      <label for="checkin">Check-in Date:</label>
+      <input type="date" id="checkin" required>
+
+      <label for="checkout">Check-out Date:</label>
+      <input type="date" id="checkout" required>
+
+      <label for="adults">Adults:</label>
+      <input type="number" id="adults" value="1" min="1" required>
+
+      <label for="children">Children:</label>
+      <input type="number" id="children" value="0" min="0">
+
+      <button type="submit">Search Hotels</button>
+    </form>
+  </main>
+  <div id="extra-adults"></div>
+
+  <footer>
+    <p>© 2025 Travel Portal</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    // Restrict dates to today + future
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("checkin").setAttribute("min", today);
+    document.getElementById("checkout").setAttribute("min", today);
+  </script>
+</body>
+</html>
